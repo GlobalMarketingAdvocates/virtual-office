@@ -113,10 +113,10 @@ export type Agent = {
 export type AgentDivision = 'exec' | 'tech' | 'growth' | 'content'
 
 export const DIVISION_LABEL: Record<AgentDivision, string> = {
-  exec: 'Eksekutif',
-  tech: 'Developer & Infrastructure',
-  growth: 'Marketing & SEO',
-  content: 'Content Creator & Affiliator',
+  exec: "Captain's Chair",
+  tech: 'Development',
+  growth: 'Marketing & Sales',
+  content: 'Studio & Content',
 }
 
 export type AgentRole =

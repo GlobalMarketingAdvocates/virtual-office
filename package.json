@@ -1,8 +1,8 @@
 {
-  "name": "hermes-virtual-office",
+  "name": "agent-office",
   "version": "0.1.0",
   "private": true,
-  "description": "An open-source 3D virtual workspace & meeting simulator for autonomous AI agents.",
+  "description": "Agent Office \u2014 a walkable 3D office where you appoint AI agents, watch their screens, and run the floor from the captain\u2019s chair. Bring your own keys.",
   "license": "MIT",
   "engines": {
     "node": ">=20"

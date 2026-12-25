@@ -1,3 +1,9 @@
+# Agent Office
+
+Walkable 3D agent office — departments, captain's chair, town door, bring your own keys. See [docs/AGENT-OFFICE.md](docs/AGENT-OFFICE.md). Built on the MIT Hermes Virtual Office base; upstream README follows.
+
+---
+
 # 🏢 Hermes Virtual Office
 
 <div align="center">
