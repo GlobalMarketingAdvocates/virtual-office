@@ -57,3 +57,19 @@ export function townPrompt(actionId: string, detail = ''): string {
   if (!action) throw new Error(`Unknown town action: ${actionId}`)
   return detail ? `${action.prompt}\n\nCaptain's detail: ${detail}` : action.prompt
 }
+
+/** BYOK with the captain's own key supplied per-request. Never stored or logged. */
+export async function byokChatWith(opts:{provider?:string;model?:string;apiKey?:string;baseUrl?:string},prompt:string):Promise<string>{
+  const p=BYOK_PROVIDERS.find(x=>x.id===(opts.provider||'').toLowerCase())??BYOK_PROVIDERS[0]
+  if(!opts.apiKey) throw new Error('No API key supplied')
+  if(!opts.model) throw new Error('No model supplied')
+  if(p.id==='anthropic'){
+    const res=await fetch(`${p.baseUrl}/messages`,{method:'POST',headers:{'content-type':'application/json','x-api-key':opts.apiKey,'anthropic-version':'2023-06-01'},body:JSON.stringify({model:opts.model,max_tokens:1024,messages:[{role:'user',content:prompt}]})})
+    if(!res.ok) throw new Error(`Anthropic ${res.status}: ${(await res.text()).slice(0,200)}`)
+    const d=(await res.json()) as {content?:{type:string;text?:string}[]}; return d.content?.find(c=>c.type==='text')?.text??''
+  }
+  const base=opts.baseUrl||p.baseUrl; if(!base) throw new Error('Custom provider needs a base URL')
+  const res=await fetch(`${base.replace(/\/$/,'')}/chat/completions`,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${opts.apiKey}`},body:JSON.stringify({model:opts.model,messages:[{role:'user',content:prompt}]})})
+  if(!res.ok) throw new Error(`${p.label} ${res.status}: ${(await res.text()).slice(0,200)}`)
+  const d=(await res.json()) as {choices?:{message?:{content?:string}}[]}; return d.choices?.[0]?.message?.content??''
+}

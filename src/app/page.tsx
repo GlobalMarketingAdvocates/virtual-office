@@ -1,5 +1,2 @@
-import OfficeApp from '@/components/OfficeApp'
-
-export default function Page() {
-  return <OfficeApp />
-}
+import AgentOffice from '@/components/AgentOffice'
+export default function Page(){ return <AgentOffice/> }
