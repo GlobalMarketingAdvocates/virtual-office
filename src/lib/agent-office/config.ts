@@ -30,5 +30,10 @@ export const BYOK_PROVIDERS = [
   { id:'openai', label:'OpenAI', baseUrl:'https://api.openai.com/v1', envKey:'AI_API_KEY' },
   { id:'anthropic', label:'Anthropic', baseUrl:'https://api.anthropic.com/v1', envKey:'ANTHROPIC_API_KEY' },
   { id:'openrouter', label:'OpenRouter', baseUrl:'https://openrouter.ai/api/v1', envKey:'OPENROUTER_API_KEY' },
+  { id:'gemini', label:'Google Gemini', baseUrl:'https://generativelanguage.googleapis.com/v1beta/openai', envKey:'GEMINI_API_KEY' },
+  { id:'groq', label:'Groq', baseUrl:'https://api.groq.com/openai/v1', envKey:'GROQ_API_KEY' },
+  { id:'xai', label:'xAI', baseUrl:'https://api.x.ai/v1', envKey:'XAI_API_KEY' },
+  { id:'mistral', label:'Mistral', baseUrl:'https://api.mistral.ai/v1', envKey:'MISTRAL_API_KEY' },
+  { id:'together', label:'Together', baseUrl:'https://api.together.xyz/v1', envKey:'TOGETHER_API_KEY' },
   { id:'custom', label:'Custom OpenAI-compatible', baseUrl:'', envKey:'AI_API_KEY' },
 ] as const

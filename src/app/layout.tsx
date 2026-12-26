@@ -2,9 +2,16 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Agent Office',
+  title: 'My Agent Office — Your AI workforce. One virtual office.',
+  icons: {
+    icon: [
+      { url: '/favicon-v2.ico', sizes: 'any' },
+      { url: '/my-agent-office-icon-v2.png', type: 'image/png' },
+    ],
+    apple: '/my-agent-office-icon-v2.png',
+  },
   description:
-    'An open-source 3D virtual workspace and meeting simulator for autonomous AI agents.',
+    'Your AI workforce. One virtual office. Hire agents, walk the floor, approve finished work.',
 }
 
 /**
